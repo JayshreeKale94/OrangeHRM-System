@@ -21,14 +21,16 @@ public class BaseTest {
     @BeforeMethod
     public void launchBrowser(){
 
-        ReadConfigFile config=new ReadConfigFile();
-        if(config.fetchProperty().getProperty("Browser").equals("Chrome")){
+        ReadConfigFile config=new ReadConfigFile();//read Data from Config.properties file
+
+        //Cross Browser Testing
+        if(config.fetchProperty().getProperty("Browser").equals("chrome")){
             driver =new ChromeDriver();
         } else if (config.fetchProperty().getProperty("Browser").equals("Firefox")) {
             //if want to open in firefox change key value in config.properties file browser Firefox
             driver =new FirefoxDriver();
-            
         }
+
         //driver =new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

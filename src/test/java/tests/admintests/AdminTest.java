@@ -6,6 +6,7 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.model.Status;
+import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.AdminPage;
@@ -35,10 +36,7 @@ public class AdminTest  extends BaseTest {
 
         Assert.assertTrue(adminPage.isHeaderNavDisplayedAnsOpened());
         Allure.step("Navigation Bar is opened and clicked",Status.PASSED);
-
-
-
-
+        Assert.assertTrue(adminPage.isAddAndResentButtonWorking(),"Button Is not Working");
 
     }
 }

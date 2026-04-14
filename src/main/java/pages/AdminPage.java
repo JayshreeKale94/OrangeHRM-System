@@ -19,6 +19,12 @@ public class AdminPage {
     @FindBy(css = "a[href*='viewAdminModule']")
     private WebElement adminButton;
 
+    @FindBy(xpath = "//label[text()='Username']/following::input[1]")
+    private WebElement textBoxName;
+
+    @FindBy(css=".oxd-icon.bi-caret-down-fill.oxd-select-text--arrow")
+    private WebElement userRoleDropDown;
+
     public AdminPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -41,32 +47,49 @@ return false;
     //header nav bar
 
     public boolean isHeaderNavDisplayedAnsOpened(){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        List<WebElement> navMenu = driver.findElements(
-                By.cssSelector("nav.oxd-topbar-body-nav ul li.oxd-topbar-body-nav-tab span")
-        );
+            List<WebElement> navMenu = driver.findElements(
+                    By.cssSelector("nav.oxd-topbar-body-nav ul li.oxd-topbar-body-nav-tab span")
+            );
 
-        System.out.println("Total menus: " + navMenu.size());
+            System.out.println("Total menus: " + navMenu.size());
 
 //  Get all menu names as Strings
-        List<String> menuNames = new ArrayList<>();
+            List<String> menuNames = new ArrayList<>();
 
-        for (WebElement e : navMenu) {
-            menuNames.add(e.getText().trim());
+            for (WebElement e : navMenu) {
+                menuNames.add(e.getText().trim());
+            }
+
+            for (String navUlList : menuNames) {
+                System.out.println("Clicking menu: " + navUlList);
+                WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(
+                        By.xpath("//span[normalize-space()='" + navUlList + "']")
+                ));   // use dynamic XPath with menu names to locate elements instead of storing WebElements to avoid stale element exceptions
+
+                menu.click();
+            }
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
         }
+    }
 
-        for (String navUlList:menuNames){
-            System.out.println("Clicking menu: " + navUlList);
-            WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(
-                    By.xpath("//span[normalize-space()='" + navUlList + "']")
-            ));   // use dynamic XPath with menu names to locate elements instead of storing WebElements to avoid stale element exceptions
+    public boolean isAddAndResentButtonWorking(){
+        try{
+            WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(20));
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("oxd-form")));
+            textBoxName.sendKeys("ABC");
+            userRoleDropDown.click();
 
-            menu.click();
-
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return  false;
         }
-
-        return true;
     }
 }
 
